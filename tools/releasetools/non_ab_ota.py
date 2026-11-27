@@ -216,15 +216,18 @@ else if get_stage("%(bcb_dev)s") == "3/3" then
 
   # Build info
   script.Print("                                                                              ");
-  script.Print("  ██╗     ██╗   ██╗███╗   ██╗ █████╗ ██████╗ ██╗███████╗     ██████╗ ███████╗ ");
-  script.Print("  ██║     ██║   ██║████╗  ██║██╔══██╗██╔══██╗██║██╔════╝    ██╔═══██╗██╔════╝ ");
-  script.Print("  ██║     ██║   ██║██╔██╗ ██║███████║██████╔╝██║███████╗    ██║   ██║███████╗ ");
-  script.Print("  ██║     ██║   ██║██║╚██╗██║██╔══██║██╔══██╗██║╚════██║    ██║   ██║╚════██║ ");
-  script.Print("  ███████╗╚██████╔╝██║ ╚████║██║  ██║██║  ██║██║███████║    ╚██████╔╝███████║ ");
-  script.Print("  ╚══════╝ ╚═════╝ ╚═╝  ╚═══╝╚═╝  ╚═╝╚═╝  ╚═╝╚═╝╚══════╝     ╚═════╝ ╚══════  ");
+  script.Print("   ██████╗  █████╗ ███████╗ █████╗  ██████╗ ███████╗                          ");
+  script.Print("  ██╔════╝ ██╔══██╗╚══███╔╝██╔══██╗██╔═══██╗██╔════╝                          ");
+  script.Print("  ██║  ███╗███████║  ███╔╝ ███████║██║   ██║███████╗                          ");
+  script.Print("  ██║   ██║██╔══██║ ███╔╝  ██╔══██║██║   ██║╚════██║                          ");
+  script.Print("  ╚██████╔╝██║  ██║███████╗██║  ██║╚██████╔╝███████║                          ");
+  script.Print("   ╚═════╝ ╚═╝  ╚═╝╚══════╝╚═╝  ╚═╝ ╚═════╝ ╚══════╝                          ");
   script.Print("                                                                              ");
 
-  buildid = target_info.GetBuildProp("ro.lunaris.build.version")
+  try:
+    buildid = target_info.GetBuildProp("ro.gazaos.build.version")
+  except KeyError:
+    buildid = target_info.GetBuildProp("ro.lunaris.build.version")
   androidver = target_info.GetBuildProp("ro.build.version.release")
   buildidn = target_info.GetBuildProp("ro.build.id")
   buildday = target_info.GetBuildProp("ro.build.date")
